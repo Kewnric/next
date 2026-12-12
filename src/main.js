@@ -142,6 +142,10 @@ function syncNative() {
       body: nx.length ? 'Next: ' + nx[0] + (nx.length > 1 ? ' (+' + (nx.length - 1) + ')' : '') + (dur ? ' · ' + span(total(dur) * 1000) : '') : 'That was the last one in the chain.',
     });
   });
+  // A time range starting its task (with the PC off too): what starts, and until when.
+  if (S.prefs.endAlerts) p.starts.forEach(st => {
+    list.push({ at: st.at, title: 'Quest start · ' + name(st.k), body: 'Its time has come. Until ' + clock(st.end) + ' (' + span(st.end - st.at) + ').' });
+  });
   if (S.prefs.dueAlerts) p.dues.forEach(d => {
     list.push({ at: d.at, title: 'Deadline · ' + name(d.k), body: 'Due now (' + clock(d.at) + ').' });
     if (S.prefs.dueEarly > 0) list.push({ at: d.at - S.prefs.dueEarly * 60000, title: 'Due in ' + S.prefs.dueEarly + ' min · ' + name(d.k), body: 'Due at ' + clock(d.at) + '.' });
@@ -345,7 +349,7 @@ function settingsHTML(now) {
        <div class="opt"><span><b>Exact alarms</b><small>${a ? (a.exact ? 'On: alerts ring on the minute' : 'Off: alerts may come late') : '…'}</small></span>${a && a.exact === false ? '<button type="button" class="mini" data-act="exact">OPEN</button>' : ''}</div>
        <div class="opt"><span><b>Keep running in the background</b><small>On Xiaomi / POCO: Battery saver → No restrictions, and Autostart on.</small></span><button type="button" class="mini" data-act="appsettings">OPEN</button></div>
        ${toggle('card', 'Countdown in notifications', S.prefs.card, 'The task now, ticking, even with the app closed')}
-       ${toggle('endAlerts', 'Alert when a quest ends', S.prefs.endAlerts, 'And which one starts next')}
+       ${toggle('endAlerts', 'Alert when a quest starts or ends', S.prefs.endAlerts, 'At its time range\'s start, and which one starts next')}
        ${toggle('dueAlerts', 'Alert at deadlines', S.prefs.dueAlerts)}
        <label class="opt"><span><b>Warn before a deadline</b></span><select data-pref="dueEarly">${[[0, 'Off'], [5, '5 min'], [15, '15 min'], [30, '30 min'], [60, '1 hour']].map(([v, l]) => `<option value="${v}"${S.prefs.dueEarly === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
   return `<div class="sheet-card sy-win settings" role="dialog" aria-label="Settings">
