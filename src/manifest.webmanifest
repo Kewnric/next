@@ -1,0 +1,12 @@
+{
+  "name": "Next",
+  "short_name": "Next",
+  "description": "Your StudySession Pro tasks on your phone: countdowns, what comes next, steps to tick.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04060c",
+  "theme_color": "#04060c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

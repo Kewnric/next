@@ -1,0 +1,19 @@
+{
+  "appId": "io.github.kewnric.next",
+  "appName": "Next",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#04060c"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_next",
+      "iconColor": "#3EA6FF"
+    }
+  }
+}
